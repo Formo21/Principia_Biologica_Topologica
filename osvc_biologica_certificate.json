@@ -1,0 +1,163 @@
+{
+  "schema_version": "https://json-schema.org/draft/2020-12/schema",
+  "certificate_id": "urn:osvc:pat:pbt:level-a3:56ed7c043f150d77",
+  "issuance_timestamp": "2026-11-09T16:40:43.544924+00:00",
+  "standard": "OSVC Level A3 (Cryptographic Proof of Full Mathematical Coherence)",
+  "project": {
+    "name": "Principia Biologica Topologica",
+    "author": "Gabriel Oscar Casco",
+    "dni": "33.456.430",
+    "affiliation": "Investigador Independiente",
+    "location": "Formosa, Provincia de Formosa, Argentina",
+    "email": "omegavirtualmachine@gmail.com",
+    "description": "Foundational Master Treatise on Exact Discrete Biophysics, Frobenius Phase Sinks 2pq-p-q, Codon-Zeta Triality, and Topological Invariants."
+  },
+  "merkle_tree": {
+    "root_hash": "56ed7c043f150d773d643ab6e13daf6399a4bb264827368752c6fd1c14a0eb64",
+    "depth": 5,
+    "total_leaves": 22,
+    "padded_leaves": 32
+  },
+  "verifications_summary": {
+    "lean4_status": "FORMALLY VERIFIED (0 Axioms Beyond Lean Core, Decidable Exact Equality)",
+    "unit_tests_status": "5/5 PASSING in 1ms",
+    "rtl_cosimulation_status": "3/3 PASSING in 1ms (Bit-Exact Hardware Codon-Zeta Decoder Verification)",
+    "arithmetic_foundation": "Pure Discrete Rational Q, Integer Z, Finite Modular Fields F_p (Zero Float)",
+    "pedagogical_fidelity": "Oliver Byrne 4-Color Diagrammatic Method (Pedagogia Radicalis)"
+  },
+  "artifacts_count": 22,
+  "artifacts": [
+    {
+      "category": "master_monograph_pdf",
+      "relative_path": "Principia_Biologica_Topologica_Master_Draft.pdf",
+      "size_bytes": 6450,
+      "sha256": "5853d45011f4a1501527b1d7a46927201df67e6bac67859b8bb6bf50913e6240"
+    },
+    {
+      "category": "treatises_and_curriculum",
+      "relative_path": "docs/00_PROLEGOMENA_AND_PREFACE.md",
+      "size_bytes": 5531,
+      "sha256": "d2ffe501f3f8932f4c538f3d75ff312db233476eb03a2bb72fc93c01c704da20"
+    },
+    {
+      "category": "treatises_and_curriculum",
+      "relative_path": "docs/01_DEFINITIONES_ET_AXIOMATA.md",
+      "size_bytes": 8568,
+      "sha256": "856cd1a7c7ebb66aff8748e9a4b7875875bcaedf5e6c83f2f9183d452b87077b"
+    },
+    {
+      "category": "treatises_and_curriculum",
+      "relative_path": "docs/02_VOL_I_ARITMETICA_CODONICA_IHARA.md",
+      "size_bytes": 16751,
+      "sha256": "196d1b5c0609c2fd61444f42519377b946aa092bcac8d5b2b4abe31ec688ce30"
+    },
+    {
+      "category": "treatises_and_curriculum",
+      "relative_path": "docs/07_PEDAGOGIA_RADICALIS_BIOLOGICA.md",
+      "size_bytes": 6497,
+      "sha256": "70b7dc843d581019b195af1f0ebbe22553f995c615084ef46477585abce40019"
+    },
+    {
+      "category": "treatises_and_curriculum",
+      "relative_path": "docs/PRINCIPIA_BIOLOGICA_TOPOLOGICA_OMNIBUS.md",
+      "size_bytes": 43601,
+      "sha256": "69cb42c72573d0799bd8da0098a81b7a9265878ec677aea50cc8e232bc8cdc53"
+    },
+    {
+      "category": "omnibus_treatise",
+      "relative_path": "docs/PRINCIPIA_BIOLOGICA_TOPOLOGICA_OMNIBUS.md",
+      "size_bytes": 43601,
+      "sha256": "69cb42c72573d0799bd8da0098a81b7a9265878ec677aea50cc8e232bc8cdc53"
+    },
+    {
+      "category": "lean4_entrypoint",
+      "relative_path": "lean4/Main.lean",
+      "size_bytes": 1051,
+      "sha256": "5557ca9aa929d194a8ac32a7656c8479a4e9cae69f201271837a120a4fef869c"
+    },
+    {
+      "category": "lean4_formal_proofs",
+      "relative_path": "lean4/PrincipiaBiologica/Axioms.lean",
+      "size_bytes": 2533,
+      "sha256": "523207a690db47b72f78279e6dc0621df943bd7255f7de6b570a568dc1694f99"
+    },
+    {
+      "category": "lean4_formal_proofs",
+      "relative_path": "lean4/PrincipiaBiologica/CodonZeta.lean",
+      "size_bytes": 3336,
+      "sha256": "76cfa47019e115c7c651d265acdd925de8083799c1e188869fca253489f80ffa"
+    },
+    {
+      "category": "lean4_lakefile",
+      "relative_path": "lean4/lakefile.lean",
+      "size_bytes": 248,
+      "sha256": "1b9ddfeac22f792474cbf4265ae9d68708cedae103a0c2868e8d6c3509252dbe"
+    },
+    {
+      "category": "historical_references",
+      "relative_path": "references/BIBLIOGRAPHY.md",
+      "size_bytes": 5260,
+      "sha256": "867b3fb1dc37c39db0ebe9b9e3454e3f3c551e1eeeadd86659adf3f091d81c26"
+    },
+    {
+      "category": "historical_references",
+      "relative_path": "references/Darwin_On_the_Origin_of_Species_1859.txt",
+      "size_bytes": 970611,
+      "sha256": "362142cb7c6f90850477520cfe2a62fe423ae92ea8eb6d9cd8b30ddb39de60b9"
+    },
+    {
+      "category": "historical_references",
+      "relative_path": "references/Darwin_Origin_of_Species_Illustrated.epub",
+      "size_bytes": 610265,
+      "sha256": "49bb913c0d267c786846805ce8b90a2e92bc4b2ee7cc0ab9492821bd85c6819b"
+    },
+    {
+      "category": "historical_references",
+      "relative_path": "references/Linnaeus_Systema_Naturae_1758.pdf",
+      "size_bytes": 41022449,
+      "sha256": "714c7c85e87e66f732874050a37aba76741833df87e4a4025ec0eb1ac4ad820b"
+    },
+    {
+      "category": "python_engines",
+      "relative_path": "src/build_monograph_omnibus_md.py",
+      "size_bytes": 1990,
+      "sha256": "5cfc1c99651557f8da40719275682a48560dbdae9ace4f147d29f82374e08580"
+    },
+    {
+      "category": "python_engines",
+      "relative_path": "src/build_monograph_pdf.py",
+      "size_bytes": 10930,
+      "sha256": "a6332f3019603f3dc844c8cc5bf1e24906a4a4ba4524eb205c9d8146a3bcd93b"
+    },
+    {
+      "category": "python_engines",
+      "relative_path": "src/generate_osvc_certificate.py",
+      "size_bytes": 5939,
+      "sha256": "072052f1327718e0f7ba7fce4dff3be54c6ee19604585094b283b31ec7cb52c6"
+    },
+    {
+      "category": "hardware_rtl_cores",
+      "relative_path": "src/hardware/ppu_codon_zeta_decoder.sv",
+      "size_bytes": 10325,
+      "sha256": "1837df5109fa59d8f362e1185d71b392b25029299e8d164304dd0189c3d89b31"
+    },
+    {
+      "category": "python_engines",
+      "relative_path": "src/native_discrete_biology.py",
+      "size_bytes": 8393,
+      "sha256": "e2ce1eb8b704d9aeda88c542a9c676d182ef2803b60ef2f18004f92bb19657d3"
+    },
+    {
+      "category": "unit_and_rtl_tests",
+      "relative_path": "tests/test_native_biology.py",
+      "size_bytes": 4425,
+      "sha256": "e38f32ac6a8fc5b15681d49abfd2aa54b100d40b6d903134393893ba516a0f14"
+    },
+    {
+      "category": "unit_and_rtl_tests",
+      "relative_path": "tests/test_rtl_biology.py",
+      "size_bytes": 7444,
+      "sha256": "a7793a96f9d2c0c61422358b7464ed1e65000f1027220c029a64904c2080ab25"
+    }
+  ]
+}

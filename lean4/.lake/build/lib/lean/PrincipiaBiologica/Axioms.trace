@@ -1,0 +1,31 @@
+{"synthetic": false,
+ "schemaVersion": "2025-09-10",
+ "outputs":
+ {"o": ["44a8c7cdfc1289ac.olean"],
+  "m": false,
+  "i": "44b5f156dd5ea767.ilean",
+  "c": "f095aa58446e2372.c"},
+ "log":
+ [{"message":
+   ".> LEAN_PATH=C:\\Users\\HP\\Desktop\\Principia_Biologica_Topologica\\lean4\\.lake\\build\\lib\\lean c:\\Users\\HP\\.elan\\toolchains\\leanprover--lean4---v4.34.1\\bin\\lean.exe C:\\Users\\HP\\Desktop\\Principia_Biologica_Topologica\\lean4\\PrincipiaBiologica\\Axioms.lean -o C:\\Users\\HP\\Desktop\\Principia_Biologica_Topologica\\lean4\\.lake\\build\\lib\\lean\\PrincipiaBiologica\\Axioms.olean -i C:\\Users\\HP\\Desktop\\Principia_Biologica_Topologica\\lean4\\.lake\\build\\lib\\lean\\PrincipiaBiologica\\Axioms.ilean -c C:\\Users\\HP\\Desktop\\Principia_Biologica_Topologica\\lean4\\.lake\\build\\ir\\PrincipiaBiologica\\Axioms.c --setup C:\\Users\\HP\\Desktop\\Principia_Biologica_Topologica\\lean4\\.lake\\build\\ir\\PrincipiaBiologica\\Axioms.setup.json --json",
+   "level": "trace"}],
+ "inputs":
+ [["deps",
+   [["principia_biologica/PrincipiaBiologica:extraDep",
+     [["@principia_biologica:extraDep", "00000000000006bb"]]],
+    ["imports", "00000000000006bb"]]],
+  ["libs",
+   [["import dynlibs", "00000000000006bb"],
+    ["package external libraries", "00000000000006bb"],
+    ["module dynlibs", "00000000000006bb"],
+    ["module plugins", "00000000000006bb"]]],
+  ["Lean 4.34.1, commit 5045d0056413266e57c625dcd7c365b10e377c52",
+   "e9f3658beb070375"],
+  ["C:\\Users\\HP\\Desktop\\Principia_Biologica_Topologica\\lean4\\PrincipiaBiologica\\Axioms.lean",
+   "98e3a4be41c9036e"],
+  ["options", "00000000000006bb"],
+  ["isModule: false", "feefd2a0d3a1847e"],
+  ["Module.name: PrincipiaBiologica.Axioms", "9a48b74a1d7d48a6"],
+  ["Package.id?: (some principia_biologica)", "6bf8001a761fef8c"],
+  ["Module.leanArgs: #[]", "00000000000006bb"]],
+ "depHash": "de087076f0bff564"}

@@ -1,0 +1,11 @@
+{"plugins": [],
+ "package": "principia_biologica",
+ "options": {},
+ "name": "Main",
+ "isModule": false,
+ "importArts":
+ {"PrincipiaBiologica.CodonZeta":
+  [["C:\\Users\\HP\\Desktop\\Principia_Biologica_Topologica\\lean4\\.lake\\build\\lib\\lean\\PrincipiaBiologica\\CodonZeta.olean"]],
+  "PrincipiaBiologica.Axioms":
+  [["C:\\Users\\HP\\Desktop\\Principia_Biologica_Topologica\\lean4\\.lake\\build\\lib\\lean\\PrincipiaBiologica\\Axioms.olean"]]},
+ "dynlibs": []}
