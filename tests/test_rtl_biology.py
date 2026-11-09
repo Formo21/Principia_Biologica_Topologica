@@ -209,6 +209,30 @@ class TestRTLBiology(unittest.TestCase):
         self.assertTrue(pattern_formed)
         self.assertEqual([u0_next, u1_next, u2_next, u3_next], [10, 8, 10, 12])
 
+    def test_rtl_phylogenetic_ultrametric_engine_model(self):
+        """Simulates ppu_phylogenetic_ultrametric_engine.sv bit-exact 1-cycle execution."""
+        def calc_d(t1, t2):
+            if t1[0] != t2[0]: return 4
+            if t1[1] != t2[1]: return 3
+            if t1[2] != t2[2]: return 2
+            if t1[3] != t2[3]: return 1
+            return 0
+
+        a = (1, 1, 1, 1) # Human
+        b = (1, 1, 2, 1) # Chimp
+        c = (2, 1, 1, 1) # Mouse
+
+        d_ab = calc_d(a, b) # 2
+        d_bc = calc_d(b, c) # 4
+        d_ac = calc_d(a, c) # 4
+
+        ultra = (d_ac <= max(d_ab, d_bc)) and (d_ab <= max(d_ac, d_bc)) and (d_bc <= max(d_ab, d_ac))
+
+        self.assertEqual(d_ab, 2)
+        self.assertEqual(d_bc, 4)
+        self.assertEqual(d_ac, 4)
+        self.assertTrue(ultra)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -2,6 +2,7 @@
 "C:\\Users\\HP\\Desktop\\Principia_Biologica_Topologica\\lean4\\.lake\\build\\ir\\PrincipiaBiologica\\Axioms.c.o.noexport"
 "C:\\Users\\HP\\Desktop\\Principia_Biologica_Topologica\\lean4\\.lake\\build\\ir\\PrincipiaBiologica\\CodonZeta.c.o.noexport"
 "C:\\Users\\HP\\Desktop\\Principia_Biologica_Topologica\\lean4\\.lake\\build\\ir\\PrincipiaBiologica\\PopulationTuring.c.o.noexport"
+"C:\\Users\\HP\\Desktop\\Principia_Biologica_Topologica\\lean4\\.lake\\build\\ir\\PrincipiaBiologica\\CladisticsKleiber.c.o.noexport"
 "-Wl,--whole-archive"
 "-lleanmanifest"
 "-Wl,--no-whole-archive"

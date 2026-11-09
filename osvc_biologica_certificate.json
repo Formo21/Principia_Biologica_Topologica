@@ -1,7 +1,7 @@
 {
   "schema_version": "https://json-schema.org/draft/2020-12/schema",
-  "certificate_id": "urn:osvc:pat:pbt:level-a3:56cc28b0ca6a5f90",
-  "issuance_timestamp": "2026-11-09T17:18:19.712716+00:00",
+  "certificate_id": "urn:osvc:pat:pbt:level-a3:a6e0f8f16c18a6d6",
+  "issuance_timestamp": "2026-11-09T17:44:53.056259+00:00",
   "standard": "OSVC Level A3 (Cryptographic Proof of Full Mathematical Coherence)",
   "project": {
     "name": "Principia Biologica Topologica",
@@ -13,9 +13,9 @@
     "description": "Foundational Master Treatise on Exact Discrete Biophysics, Frobenius Phase Sinks 2pq-p-q, Codon-Zeta Triality, and Topological Invariants."
   },
   "merkle_tree": {
-    "root_hash": "56cc28b0ca6a5f909487b03dff3aeafde8da5310f80aedf06b5d1ba5d6c4aab9",
+    "root_hash": "a6e0f8f16c18a6d6f8c74fbb4da24a98a76afec34f0b7bd100dfcfdf124c76eb",
     "depth": 5,
-    "total_leaves": 25,
+    "total_leaves": 28,
     "padded_leaves": 32
   },
   "verifications_summary": {
@@ -25,13 +25,13 @@
     "arithmetic_foundation": "Pure Discrete Rational Q, Integer Z, Finite Modular Fields F_p (Zero Float)",
     "pedagogical_fidelity": "Oliver Byrne 4-Color Diagrammatic Method (Pedagogia Radicalis)"
   },
-  "artifacts_count": 25,
+  "artifacts_count": 28,
   "artifacts": [
     {
       "category": "master_monograph_pdf",
       "relative_path": "Principia_Biologica_Topologica_Master_Draft.pdf",
       "size_bytes": 6450,
-      "sha256": "22c3cb9c06fd755762b88eef6ca4089b0c8f8ee3763f381f34d834dc0ac2c693"
+      "sha256": "cd136892408a6232529786f4d4d9e55c5cb65e4ff2f43997d893a9661b1e914a"
     },
     {
       "category": "treatises_and_curriculum",
@@ -59,6 +59,12 @@
     },
     {
       "category": "treatises_and_curriculum",
+      "relative_path": "docs/04_VOL_III_CLADISTICA_PADICA_ET_ALOMETRIA.md",
+      "size_bytes": 8885,
+      "sha256": "675b7df70b305888c7424793ceedae302b096ed48d8a097c7a89beddcdf68809"
+    },
+    {
+      "category": "treatises_and_curriculum",
       "relative_path": "docs/07_PEDAGOGIA_RADICALIS_BIOLOGICA.md",
       "size_bytes": 6497,
       "sha256": "70b7dc843d581019b195af1f0ebbe22553f995c615084ef46477585abce40019"
@@ -66,26 +72,32 @@
     {
       "category": "treatises_and_curriculum",
       "relative_path": "docs/PRINCIPIA_BIOLOGICA_TOPOLOGICA_OMNIBUS.md",
-      "size_bytes": 53375,
-      "sha256": "78ed45046623dc8bd2b3ac8cd86794464424282e0e34c64c177adf17b30e7ed3"
+      "size_bytes": 62401,
+      "sha256": "1f6c0bd107933032bfe3077ef02f572c4946d460a763c6ac1d0289d47dcf733e"
     },
     {
       "category": "omnibus_treatise",
       "relative_path": "docs/PRINCIPIA_BIOLOGICA_TOPOLOGICA_OMNIBUS.md",
-      "size_bytes": 53375,
-      "sha256": "78ed45046623dc8bd2b3ac8cd86794464424282e0e34c64c177adf17b30e7ed3"
+      "size_bytes": 62401,
+      "sha256": "1f6c0bd107933032bfe3077ef02f572c4946d460a763c6ac1d0289d47dcf733e"
     },
     {
       "category": "lean4_entrypoint",
       "relative_path": "lean4/Main.lean",
-      "size_bytes": 1370,
-      "sha256": "25dbce427bdc6666cbab39a39d2499cd23d2924737cf8c1ae059368af748370f"
+      "size_bytes": 1746,
+      "sha256": "1d5c8e1f395274b6aae0fc9c25a2cb1f633512be99c46ad0eecc7ea5468c85dc"
     },
     {
       "category": "lean4_formal_proofs",
       "relative_path": "lean4/PrincipiaBiologica/Axioms.lean",
       "size_bytes": 2533,
       "sha256": "523207a690db47b72f78279e6dc0621df943bd7255f7de6b570a568dc1694f99"
+    },
+    {
+      "category": "lean4_formal_proofs",
+      "relative_path": "lean4/PrincipiaBiologica/CladisticsKleiber.lean",
+      "size_bytes": 1621,
+      "sha256": "608a82377bfc691d61bf7ba59c99871a63c3608af2ec67b0a9ebed1fd805f436"
     },
     {
       "category": "lean4_formal_proofs",
@@ -132,8 +144,8 @@
     {
       "category": "python_engines",
       "relative_path": "src/build_monograph_omnibus_md.py",
-      "size_bytes": 2075,
-      "sha256": "6b5cc9c3319718ce076ad6430c84dd01468a3baa161b9fe87212f3733960508e"
+      "size_bytes": 2155,
+      "sha256": "88f5f0793e42d90940d254c8f2466c894d1bc872b2f53717c127d684b188070e"
     },
     {
       "category": "python_engines",
@@ -160,22 +172,28 @@
       "sha256": "a54363944047eb820b87f428746207ea79cbf801ddb92b2679a9a054e3cc4f9f"
     },
     {
+      "category": "hardware_rtl_cores",
+      "relative_path": "src/hardware/ppu_phylogenetic_ultrametric_engine.sv",
+      "size_bytes": 3352,
+      "sha256": "91b5b60bb10726ac3d49591c516b74541f104d19d3aea33f84a199eb0e425733"
+    },
+    {
       "category": "python_engines",
       "relative_path": "src/native_discrete_biology.py",
-      "size_bytes": 11597,
-      "sha256": "46fa3e49f53bc292d35e391d8138b806f469744851d83fa1217b5e7b2bc4d9d6"
+      "size_bytes": 13705,
+      "sha256": "cd8cf8de054c74967b553f5d90972bb92155129cbbbb607e667dd59b61b1ff54"
     },
     {
       "category": "unit_and_rtl_tests",
       "relative_path": "tests/test_native_biology.py",
-      "size_bytes": 6345,
-      "sha256": "423dbfd19b36be87739bc9e2014889ecdde3b0c40c74f7aa0177440f644c076a"
+      "size_bytes": 7758,
+      "sha256": "4e1f9f9fb878a6a0ee7d79ced9f3d11eb4fa3c20c9d48db193a08db4aa51a12c"
     },
     {
       "category": "unit_and_rtl_tests",
       "relative_path": "tests/test_rtl_biology.py",
-      "size_bytes": 8373,
-      "sha256": "70636ebd3f27eff808941fc6f2c77312e05b2da03f17162d36b93f04fd1716a5"
+      "size_bytes": 9171,
+      "sha256": "f7881e807b4650d73692ac9c89ee49d80be685f94a5a3a4db8d8a1981ccb26ad"
     }
   ]
 }

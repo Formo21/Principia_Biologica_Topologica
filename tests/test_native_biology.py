@@ -24,7 +24,8 @@ from native_discrete_biology import (
     ConnectomeBranchingEngine,
     HeartBrainEnantiomorphicDuality,
     DiscretePopulationEngine,
-    DiscreteTuringMorphogenesisEngine
+    DiscreteTuringMorphogenesisEngine,
+    DiscretePhylogeneticsEngine
 )
 
 
@@ -138,6 +139,31 @@ class TestNativeBiology(unittest.TestCase):
         # Sum of laplacian components is strictly 0
         self.assertEqual(sum(turing["lap_u"]), 0)
         self.assertEqual(sum(turing["lap_v"]), 0)
+
+    def test_phylogenetics_and_kleiber_scaling(self):
+        """Verify Volume III p-adic taxonomic tree distance, ultrametric inequality, and Kleiber scaling in Q."""
+        # Species A (Human): Primates(1), Hominidae(1), Homo(1), sapiens(1) -> (1, 1, 1, 1)
+        # Species B (Chimpanzee): Primates(1), Hominidae(1), Pan(2), troglodytes(1) -> (1, 1, 2, 1)
+        # Species C (Mouse): Rodentia(2), Muridae(1), Mus(1), musculus(1) -> (2, 1, 1, 1)
+        sp_human = (1, 1, 1, 1)
+        sp_chimp = (1, 1, 2, 1)
+        sp_mouse = (2, 1, 1, 1)
+
+        # Distances: d(Human, Chimp) = 2 (same family, diff genus)
+        # d(Human, Mouse) = 4 (diff order)
+        # d(Chimp, Mouse) = 4 (diff order)
+        res = DiscretePhylogeneticsEngine.verify_ultrametric_triangle(sp_human, sp_chimp, sp_mouse)
+        self.assertEqual(res["dist_ab"], 2)
+        self.assertEqual(res["dist_bc"], 4)
+        self.assertEqual(res["dist_ac"], 4)
+        self.assertTrue(res["is_ultrametric"])
+
+        # Kleiber exponent 3/4
+        self.assertEqual(DiscretePhylogeneticsEngine.kleiber_allometric_exponent(), Fraction(3, 4))
+
+        # Epigenetic silencing: unmethylated -> 100, methylated -> 0
+        self.assertEqual(DiscretePhylogeneticsEngine.epigenetic_cpg_silencing([0, 0, 0], 100), 100)
+        self.assertEqual(DiscretePhylogeneticsEngine.epigenetic_cpg_silencing([0, 1, 0], 100), 0)
 
 
 if __name__ == "__main__":

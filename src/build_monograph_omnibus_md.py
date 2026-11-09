@@ -19,6 +19,7 @@ def build_omnibus():
         os.path.join(docs_dir, "01_DEFINITIONES_ET_AXIOMATA.md"),
         os.path.join(docs_dir, "02_VOL_I_ARITMETICA_CODONICA_IHARA.md"),
         os.path.join(docs_dir, "03_VOL_II_DINAMICA_POBLACIONAL_ET_MORFOGENESIS.md"),
+        os.path.join(docs_dir, "04_VOL_III_CLADISTICA_PADICA_ET_ALOMETRIA.md"),
         os.path.join(docs_dir, "07_PEDAGOGIA_RADICALIS_BIOLOGICA.md"),
         os.path.join(refs_dir, "BIBLIOGRAPHY.md")
     ]

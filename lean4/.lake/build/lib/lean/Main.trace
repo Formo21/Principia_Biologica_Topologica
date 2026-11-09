@@ -1,10 +1,10 @@
 {"synthetic": false,
  "schemaVersion": "2025-09-10",
  "outputs":
- {"o": ["a37947731c833ecf.olean"],
+ {"o": ["d3f4313f9d745131.olean"],
   "m": false,
-  "i": "a36f6f0a8c24bc08.ilean",
-  "c": "3ac2d76d406c4e2b.c"},
+  "i": "1d8e4d0a6b98f6fd.ilean",
+  "c": "f90c7c058d3f3e60.c"},
  "log":
  [{"message":
    ".> LEAN_PATH=C:\\Users\\HP\\Desktop\\Principia_Biologica_Topologica\\lean4\\.lake\\build\\lib\\lean c:\\Users\\HP\\.elan\\toolchains\\leanprover--lean4---v4.34.1\\bin\\lean.exe C:\\Users\\HP\\Desktop\\Principia_Biologica_Topologica\\lean4\\Main.lean -o C:\\Users\\HP\\Desktop\\Principia_Biologica_Topologica\\lean4\\.lake\\build\\lib\\lean\\Main.olean -i C:\\Users\\HP\\Desktop\\Principia_Biologica_Topologica\\lean4\\.lake\\build\\lib\\lean\\Main.ilean -c C:\\Users\\HP\\Desktop\\Principia_Biologica_Topologica\\lean4\\.lake\\build\\ir\\Main.c --setup C:\\Users\\HP\\Desktop\\Principia_Biologica_Topologica\\lean4\\.lake\\build\\ir\\Main.setup.json --json",
@@ -22,8 +22,11 @@
       ["PrincipiaBiologica.CodonZeta:importAllArts", "9d10a87e3b5803e4"],
       ["PrincipiaBiologica.PopulationTuring transitive imports (legacy)",
        "1248a37cb67bc109"],
-      ["PrincipiaBiologica.PopulationTuring:importAllArts",
-       "bd9c2eb5ec1e3bdc"]]]]],
+      ["PrincipiaBiologica.PopulationTuring:importAllArts", "bd9c2eb5ec1e3bdc"],
+      ["PrincipiaBiologica.CladisticsKleiber transitive imports (legacy)",
+       "1248a37cb67bc109"],
+      ["PrincipiaBiologica.CladisticsKleiber:importAllArts",
+       "68ba5bf45d35206d"]]]]],
   ["libs",
    [["import dynlibs", "00000000000006bb"],
     ["package external libraries", "00000000000006bb"],
@@ -32,10 +35,10 @@
   ["Lean 4.34.1, commit 5045d0056413266e57c625dcd7c365b10e377c52",
    "e9f3658beb070375"],
   ["C:\\Users\\HP\\Desktop\\Principia_Biologica_Topologica\\lean4\\Main.lean",
-   "35d3fb1bb5399e67"],
+   "c4758320bdba1a48"],
   ["options", "00000000000006bb"],
   ["isModule: false", "feefd2a0d3a1847e"],
   ["Module.name: Main", "f2a1fd945cf30c62"],
   ["Package.id?: (some principia_biologica)", "6bf8001a761fef8c"],
   ["Module.leanArgs: #[]", "00000000000006bb"]],
- "depHash": "b79df7cf52c541a8"}
+ "depHash": "1a2095c25672e192"}

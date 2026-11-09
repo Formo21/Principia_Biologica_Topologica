@@ -1,6 +1,6 @@
 {"synthetic": false,
  "schemaVersion": "2025-09-10",
- "outputs": "597b32c9aeda3046.exe",
+ "outputs": "b0c1ff9c45649ee4.exe",
  "log":
  [{"message":
    ".> c:\\Users\\HP\\.elan\\toolchains\\leanprover--lean4---v4.34.1\\bin\\clang.exe -o C:\\Users\\HP\\Desktop\\Principia_Biologica_Topologica\\lean4\\.lake\\build\\bin\\principia_biologica.exe @C:\\Users\\HP\\Desktop\\Principia_Biologica_Topologica\\lean4\\.lake\\build\\bin\\principia_biologica.exe.rsp",
@@ -9,13 +9,15 @@
  [["Main:linkInfo",
    [["Module.moreLinkObjs",
      [["C:\\Users\\HP\\Desktop\\Principia_Biologica_Topologica\\lean4\\.lake\\build\\ir\\Main.c.o.noexport",
-       "e1393c316a40c2d7"],
+       "f72b99e6cbdca1c0"],
       ["C:\\Users\\HP\\Desktop\\Principia_Biologica_Topologica\\lean4\\.lake\\build\\ir\\PrincipiaBiologica\\Axioms.c.o.noexport",
        "4048b84fa3c452ec"],
       ["C:\\Users\\HP\\Desktop\\Principia_Biologica_Topologica\\lean4\\.lake\\build\\ir\\PrincipiaBiologica\\CodonZeta.c.o.noexport",
        "334b832d62b447c4"],
       ["C:\\Users\\HP\\Desktop\\Principia_Biologica_Topologica\\lean4\\.lake\\build\\ir\\PrincipiaBiologica\\PopulationTuring.c.o.noexport",
-       "386bc9e479351646"]]],
+       "386bc9e479351646"],
+      ["C:\\Users\\HP\\Desktop\\Principia_Biologica_Topologica\\lean4\\.lake\\build\\ir\\PrincipiaBiologica\\CladisticsKleiber.c.o.noexport",
+       "59e2f724fd4c9de7"]]],
     ["Module.moreLinkLibs", "00000000000006bb"],
     ["Module.moreLinkArgs: #[]", "00000000000006bb"]]],
   ["LeanExe.exeOnlyLinkArgs: #[-Wl,--whole-archive, -lleanmanifest, -Wl,--no-whole-archive]",
@@ -23,4 +25,4 @@
   ["Lean 4.34.1, commit 5045d0056413266e57c625dcd7c365b10e377c52",
    "e9f3658beb070375"],
   ["x86_64-w64-windows-gnu", "360db333d006d911"]],
- "depHash": "c262c0894c7d94db"}
+ "depHash": "5f3b13be387c755a"}

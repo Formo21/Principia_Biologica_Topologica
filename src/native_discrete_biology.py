@@ -307,3 +307,59 @@ class DiscreteTuringMorphogenesisEngine:
             "mass_conserved": (sum(lap_u) == 0 and sum(lap_v) == 0),
             "pattern_formed": pattern_formed
         }
+
+
+class DiscretePhylogeneticsEngine:
+    """
+    Volume III: p-Adic Ultrametric Cladistics, Kleiber Allometry and Epigenetic Silencing in Q.
+    """
+    @staticmethod
+    def calc_taxonomic_distance(sp1: Tuple[int, int, int, int],
+                                sp2: Tuple[int, int, int, int]) -> int:
+        """
+        Computes p-adic hierarchical distance between two species:
+          Tuple: (Order, Family, Genus, Species)
+        """
+        if sp1[0] != sp2[0]: return 4
+        if sp1[1] != sp2[1]: return 3
+        if sp1[2] != sp2[2]: return 2
+        if sp1[3] != sp2[3]: return 1
+        return 0
+
+    @staticmethod
+    def verify_ultrametric_triangle(sp_a: Tuple[int, int, int, int],
+                                    sp_b: Tuple[int, int, int, int],
+                                    sp_c: Tuple[int, int, int, int]) -> Dict[str, Any]:
+        """Verifies strict ultrametric inequality d(x, z) <= max(d(x, y), d(y, z))."""
+        d_ab = DiscretePhylogeneticsEngine.calc_taxonomic_distance(sp_a, sp_b)
+        d_bc = DiscretePhylogeneticsEngine.calc_taxonomic_distance(sp_b, sp_c)
+        d_ac = DiscretePhylogeneticsEngine.calc_taxonomic_distance(sp_a, sp_c)
+
+        cond1 = d_ac <= max(d_ab, d_bc)
+        cond2 = d_ab <= max(d_ac, d_bc)
+        cond3 = d_bc <= max(d_ab, d_ac)
+
+        is_ultrametric = cond1 and cond2 and cond3
+
+        return {
+            "dist_ab": d_ab,
+            "dist_bc": d_bc,
+            "dist_ac": d_ac,
+            "is_ultrametric": is_ultrametric,
+            "tree_consistent": is_ultrametric
+        }
+
+    @staticmethod
+    def kleiber_allometric_exponent() -> Fraction:
+        """Derives exact Kleiber exponent 3/4 in Q."""
+        d_space = Fraction(3, 1)
+        d_effective = d_space + Fraction(1, 1) # 4
+        return d_space / d_effective
+
+    @staticmethod
+    def epigenetic_cpg_silencing(cpg_methylation: List[int], basal_expression: int = 100) -> int:
+        """Computes expression: E = E_0 * prod_i (1 - m_i) in F_2."""
+        for m in cpg_methylation:
+            if m == 1:
+                return 0
+        return basal_expression

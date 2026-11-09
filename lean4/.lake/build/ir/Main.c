@@ -1,6 +1,6 @@
 // Lean compiler output
 // Module: Main
-// Imports: public import Init public meta import Init public import PrincipiaBiologica.Axioms public import PrincipiaBiologica.CodonZeta public import PrincipiaBiologica.PopulationTuring
+// Imports: public import Init public meta import Init public import PrincipiaBiologica.Axioms public import PrincipiaBiologica.CodonZeta public import PrincipiaBiologica.PopulationTuring public import PrincipiaBiologica.CladisticsKleiber
 #include <lean/lean.h>
 #if defined(__clang__)
 #pragma clang diagnostic ignored "-Wunused-parameter"
@@ -27,7 +27,7 @@ static const lean_string_object lp_principia__biologica_main___closed__2_value =
 static const lean_object* lp_principia__biologica_main___closed__2 = (const lean_object*)&lp_principia__biologica_main___closed__2_value;
 static const lean_string_object lp_principia__biologica_main___closed__3_value = {.m_header = {.m_rc = 0, .m_cs_sz = 0, .m_other = 0, .m_tag = 249}, .m_size = 70, .m_capacity = 70, .m_length = 69, .m_data = "Status: All Definitions, Axioms & Theorems Machine-Verified in Lean 4"};
 static const lean_object* lp_principia__biologica_main___closed__3 = (const lean_object*)&lp_principia__biologica_main___closed__3_value;
-static const lean_string_object lp_principia__biologica_main___closed__4_value = {.m_header = {.m_rc = 0, .m_cs_sz = 0, .m_other = 0, .m_tag = 249}, .m_size = 43, .m_capacity = 43, .m_length = 42, .m_data = "Certified Theorems (Volume I & Volume II):"};
+static const lean_string_object lp_principia__biologica_main___closed__4_value = {.m_header = {.m_rc = 0, .m_cs_sz = 0, .m_other = 0, .m_tag = 249}, .m_size = 41, .m_capacity = 41, .m_length = 40, .m_data = "Certified Theorems (Volumes I, II, III):"};
 static const lean_object* lp_principia__biologica_main___closed__4 = (const lean_object*)&lp_principia__biologica_main___closed__4_value;
 static const lean_string_object lp_principia__biologica_main___closed__5_value = {.m_header = {.m_rc = 0, .m_cs_sz = 0, .m_other = 0, .m_tag = 249}, .m_size = 54, .m_capacity = 54, .m_length = 53, .m_data = "  [1] frobenius_ramachandran_bound: g(3, 5) = 22 in Z"};
 static const lean_object* lp_principia__biologica_main___closed__5 = (const lean_object*)&lp_principia__biologica_main___closed__5_value;
@@ -49,6 +49,14 @@ static const lean_string_object lp_principia__biologica_main___closed__13_value 
 static const lean_object* lp_principia__biologica_main___closed__13 = (const lean_object*)&lp_principia__biologica_main___closed__13_value;
 static const lean_string_object lp_principia__biologica_main___closed__14_value = {.m_header = {.m_rc = 0, .m_cs_sz = 0, .m_other = 0, .m_tag = 249}, .m_size = 71, .m_capacity = 71, .m_length = 70, .m_data = "  [10] uniform_state_zero_diffusion: Homogeneous fixed-point invariant"};
 static const lean_object* lp_principia__biologica_main___closed__14 = (const lean_object*)&lp_principia__biologica_main___closed__14_value;
+static const lean_string_object lp_principia__biologica_main___closed__15_value = {.m_header = {.m_rc = 0, .m_cs_sz = 0, .m_other = 0, .m_tag = 249}, .m_size = 66, .m_capacity = 66, .m_length = 65, .m_data = "  [11] hominid_rodent_ultrametric: Linnaean p-adic cladistic tree"};
+static const lean_object* lp_principia__biologica_main___closed__15 = (const lean_object*)&lp_principia__biologica_main___closed__15_value;
+static const lean_string_object lp_principia__biologica_main___closed__16_value = {.m_header = {.m_rc = 0, .m_cs_sz = 0, .m_other = 0, .m_tag = 249}, .m_size = 68, .m_capacity = 68, .m_length = 67, .m_data = "  [12] kleiber_exponent_exact: Kleiber 3/4 allometric exponent in Q"};
+static const lean_object* lp_principia__biologica_main___closed__16 = (const lean_object*)&lp_principia__biologica_main___closed__16_value;
+static const lean_string_object lp_principia__biologica_main___closed__17_value = {.m_header = {.m_rc = 0, .m_cs_sz = 0, .m_other = 0, .m_tag = 249}, .m_size = 73, .m_capacity = 73, .m_length = 72, .m_data = "  [13] single_methylation_causes_silencing: Boolean CpG silencing in F_2"};
+static const lean_object* lp_principia__biologica_main___closed__17 = (const lean_object*)&lp_principia__biologica_main___closed__17_value;
+static const lean_string_object lp_principia__biologica_main___closed__18_value = {.m_header = {.m_rc = 0, .m_cs_sz = 0, .m_other = 0, .m_tag = 249}, .m_size = 67, .m_capacity = 67, .m_length = 66, .m_data = "  [14] unmethylated_promoter_active: Euchromatin promoter activity"};
+static const lean_object* lp_principia__biologica_main___closed__18 = (const lean_object*)&lp_principia__biologica_main___closed__18_value;
 LEAN_EXPORT lean_object* _lean_main();
 LEAN_EXPORT lean_object* lp_principia__biologica_main___boxed(lean_object*);
 LEAN_EXPORT lean_object* lp_principia__biologica_IO_print___at___00IO_println___at___00main_spec__0_spec__0(lean_object* v_s_1_){
@@ -92,99 +100,153 @@ return v_res_16_;
 LEAN_EXPORT lean_object* _lean_main(){
 _start:
 {
-lean_object* v___x_33_; lean_object* v___x_34_; 
-v___x_33_ = ((lean_object*)(lp_principia__biologica_main___closed__0));
-v___x_34_ = lp_principia__biologica_IO_println___at___00main_spec__0(v___x_33_);
-if (lean_obj_tag(v___x_34_) == 0)
-{
-lean_object* v___x_35_; lean_object* v___x_36_; 
-lean_dec_ref_known(v___x_34_, 1);
-v___x_35_ = ((lean_object*)(lp_principia__biologica_main___closed__1));
-v___x_36_ = lp_principia__biologica_IO_println___at___00main_spec__0(v___x_35_);
-if (lean_obj_tag(v___x_36_) == 0)
-{
 lean_object* v___x_37_; lean_object* v___x_38_; 
-lean_dec_ref_known(v___x_36_, 1);
-v___x_37_ = ((lean_object*)(lp_principia__biologica_main___closed__2));
+v___x_37_ = ((lean_object*)(lp_principia__biologica_main___closed__0));
 v___x_38_ = lp_principia__biologica_IO_println___at___00main_spec__0(v___x_37_);
 if (lean_obj_tag(v___x_38_) == 0)
 {
 lean_object* v___x_39_; lean_object* v___x_40_; 
 lean_dec_ref_known(v___x_38_, 1);
-v___x_39_ = ((lean_object*)(lp_principia__biologica_main___closed__3));
+v___x_39_ = ((lean_object*)(lp_principia__biologica_main___closed__1));
 v___x_40_ = lp_principia__biologica_IO_println___at___00main_spec__0(v___x_39_);
 if (lean_obj_tag(v___x_40_) == 0)
 {
 lean_object* v___x_41_; lean_object* v___x_42_; 
 lean_dec_ref_known(v___x_40_, 1);
-v___x_41_ = ((lean_object*)(lp_principia__biologica_main___closed__4));
+v___x_41_ = ((lean_object*)(lp_principia__biologica_main___closed__2));
 v___x_42_ = lp_principia__biologica_IO_println___at___00main_spec__0(v___x_41_);
 if (lean_obj_tag(v___x_42_) == 0)
 {
 lean_object* v___x_43_; lean_object* v___x_44_; 
 lean_dec_ref_known(v___x_42_, 1);
-v___x_43_ = ((lean_object*)(lp_principia__biologica_main___closed__5));
+v___x_43_ = ((lean_object*)(lp_principia__biologica_main___closed__3));
 v___x_44_ = lp_principia__biologica_IO_println___at___00main_spec__0(v___x_43_);
 if (lean_obj_tag(v___x_44_) == 0)
 {
 lean_object* v___x_45_; lean_object* v___x_46_; 
 lean_dec_ref_known(v___x_44_, 1);
-v___x_45_ = ((lean_object*)(lp_principia__biologica_main___closed__6));
+v___x_45_ = ((lean_object*)(lp_principia__biologica_main___closed__4));
 v___x_46_ = lp_principia__biologica_IO_println___at___00main_spec__0(v___x_45_);
 if (lean_obj_tag(v___x_46_) == 0)
 {
 lean_object* v___x_47_; lean_object* v___x_48_; 
 lean_dec_ref_known(v___x_46_, 1);
-v___x_47_ = ((lean_object*)(lp_principia__biologica_main___closed__7));
+v___x_47_ = ((lean_object*)(lp_principia__biologica_main___closed__5));
 v___x_48_ = lp_principia__biologica_IO_println___at___00main_spec__0(v___x_47_);
 if (lean_obj_tag(v___x_48_) == 0)
 {
 lean_object* v___x_49_; lean_object* v___x_50_; 
 lean_dec_ref_known(v___x_48_, 1);
-v___x_49_ = ((lean_object*)(lp_principia__biologica_main___closed__8));
+v___x_49_ = ((lean_object*)(lp_principia__biologica_main___closed__6));
 v___x_50_ = lp_principia__biologica_IO_println___at___00main_spec__0(v___x_49_);
 if (lean_obj_tag(v___x_50_) == 0)
 {
 lean_object* v___x_51_; lean_object* v___x_52_; 
 lean_dec_ref_known(v___x_50_, 1);
-v___x_51_ = ((lean_object*)(lp_principia__biologica_main___closed__9));
+v___x_51_ = ((lean_object*)(lp_principia__biologica_main___closed__7));
 v___x_52_ = lp_principia__biologica_IO_println___at___00main_spec__0(v___x_51_);
 if (lean_obj_tag(v___x_52_) == 0)
 {
 lean_object* v___x_53_; lean_object* v___x_54_; 
 lean_dec_ref_known(v___x_52_, 1);
-v___x_53_ = ((lean_object*)(lp_principia__biologica_main___closed__10));
+v___x_53_ = ((lean_object*)(lp_principia__biologica_main___closed__8));
 v___x_54_ = lp_principia__biologica_IO_println___at___00main_spec__0(v___x_53_);
 if (lean_obj_tag(v___x_54_) == 0)
 {
 lean_object* v___x_55_; lean_object* v___x_56_; 
 lean_dec_ref_known(v___x_54_, 1);
-v___x_55_ = ((lean_object*)(lp_principia__biologica_main___closed__11));
+v___x_55_ = ((lean_object*)(lp_principia__biologica_main___closed__9));
 v___x_56_ = lp_principia__biologica_IO_println___at___00main_spec__0(v___x_55_);
 if (lean_obj_tag(v___x_56_) == 0)
 {
 lean_object* v___x_57_; lean_object* v___x_58_; 
 lean_dec_ref_known(v___x_56_, 1);
-v___x_57_ = ((lean_object*)(lp_principia__biologica_main___closed__12));
+v___x_57_ = ((lean_object*)(lp_principia__biologica_main___closed__10));
 v___x_58_ = lp_principia__biologica_IO_println___at___00main_spec__0(v___x_57_);
 if (lean_obj_tag(v___x_58_) == 0)
 {
 lean_object* v___x_59_; lean_object* v___x_60_; 
 lean_dec_ref_known(v___x_58_, 1);
-v___x_59_ = ((lean_object*)(lp_principia__biologica_main___closed__13));
+v___x_59_ = ((lean_object*)(lp_principia__biologica_main___closed__11));
 v___x_60_ = lp_principia__biologica_IO_println___at___00main_spec__0(v___x_59_);
 if (lean_obj_tag(v___x_60_) == 0)
 {
 lean_object* v___x_61_; lean_object* v___x_62_; 
 lean_dec_ref_known(v___x_60_, 1);
-v___x_61_ = ((lean_object*)(lp_principia__biologica_main___closed__14));
+v___x_61_ = ((lean_object*)(lp_principia__biologica_main___closed__12));
 v___x_62_ = lp_principia__biologica_IO_println___at___00main_spec__0(v___x_61_);
 if (lean_obj_tag(v___x_62_) == 0)
 {
-lean_object* v___x_63_; 
+lean_object* v___x_63_; lean_object* v___x_64_; 
 lean_dec_ref_known(v___x_62_, 1);
-v___x_63_ = lp_principia__biologica_IO_println___at___00main_spec__0(v___x_33_);
-return v___x_63_;
+v___x_63_ = ((lean_object*)(lp_principia__biologica_main___closed__13));
+v___x_64_ = lp_principia__biologica_IO_println___at___00main_spec__0(v___x_63_);
+if (lean_obj_tag(v___x_64_) == 0)
+{
+lean_object* v___x_65_; lean_object* v___x_66_; 
+lean_dec_ref_known(v___x_64_, 1);
+v___x_65_ = ((lean_object*)(lp_principia__biologica_main___closed__14));
+v___x_66_ = lp_principia__biologica_IO_println___at___00main_spec__0(v___x_65_);
+if (lean_obj_tag(v___x_66_) == 0)
+{
+lean_object* v___x_67_; lean_object* v___x_68_; 
+lean_dec_ref_known(v___x_66_, 1);
+v___x_67_ = ((lean_object*)(lp_principia__biologica_main___closed__15));
+v___x_68_ = lp_principia__biologica_IO_println___at___00main_spec__0(v___x_67_);
+if (lean_obj_tag(v___x_68_) == 0)
+{
+lean_object* v___x_69_; lean_object* v___x_70_; 
+lean_dec_ref_known(v___x_68_, 1);
+v___x_69_ = ((lean_object*)(lp_principia__biologica_main___closed__16));
+v___x_70_ = lp_principia__biologica_IO_println___at___00main_spec__0(v___x_69_);
+if (lean_obj_tag(v___x_70_) == 0)
+{
+lean_object* v___x_71_; lean_object* v___x_72_; 
+lean_dec_ref_known(v___x_70_, 1);
+v___x_71_ = ((lean_object*)(lp_principia__biologica_main___closed__17));
+v___x_72_ = lp_principia__biologica_IO_println___at___00main_spec__0(v___x_71_);
+if (lean_obj_tag(v___x_72_) == 0)
+{
+lean_object* v___x_73_; lean_object* v___x_74_; 
+lean_dec_ref_known(v___x_72_, 1);
+v___x_73_ = ((lean_object*)(lp_principia__biologica_main___closed__18));
+v___x_74_ = lp_principia__biologica_IO_println___at___00main_spec__0(v___x_73_);
+if (lean_obj_tag(v___x_74_) == 0)
+{
+lean_object* v___x_75_; 
+lean_dec_ref_known(v___x_74_, 1);
+v___x_75_ = lp_principia__biologica_IO_println___at___00main_spec__0(v___x_37_);
+return v___x_75_;
+}
+else
+{
+return v___x_74_;
+}
+}
+else
+{
+return v___x_72_;
+}
+}
+else
+{
+return v___x_70_;
+}
+}
+else
+{
+return v___x_68_;
+}
+}
+else
+{
+return v___x_66_;
+}
+}
+else
+{
+return v___x_64_;
+}
 }
 else
 {
@@ -251,23 +313,13 @@ else
 return v___x_38_;
 }
 }
-else
-{
-return v___x_36_;
 }
-}
-else
-{
-return v___x_34_;
-}
-}
-}
-LEAN_EXPORT lean_object* lp_principia__biologica_main___boxed(lean_object* v_a_64_){
+LEAN_EXPORT lean_object* lp_principia__biologica_main___boxed(lean_object* v_a_76_){
 _start:
 {
-lean_object* v_res_65_; 
-v_res_65_ = _lean_main();
-return v_res_65_;
+lean_object* v_res_77_; 
+v_res_77_ = _lean_main();
+return v_res_77_;
 }
 }
 lean_object* initialize_Init(uint8_t builtin);
@@ -275,6 +327,7 @@ lean_object* initialize_Init(uint8_t builtin);
 lean_object* initialize_principia__biologica_PrincipiaBiologica_Axioms(uint8_t builtin);
 lean_object* initialize_principia__biologica_PrincipiaBiologica_CodonZeta(uint8_t builtin);
 lean_object* initialize_principia__biologica_PrincipiaBiologica_PopulationTuring(uint8_t builtin);
+lean_object* initialize_principia__biologica_PrincipiaBiologica_CladisticsKleiber(uint8_t builtin);
 void lean_initialize_runtime_module();
 static bool _G_initialized = false;
 LEAN_EXPORT lean_object* initialize_principia__biologica_Main(uint8_t builtin) {
@@ -295,6 +348,9 @@ res = initialize_principia__biologica_PrincipiaBiologica_CodonZeta(builtin);
 if (lean_io_result_is_error(res)) return res;
 lean_dec_ref(res);
 res = initialize_principia__biologica_PrincipiaBiologica_PopulationTuring(builtin);
+if (lean_io_result_is_error(res)) return res;
+lean_dec_ref(res);
+res = initialize_principia__biologica_PrincipiaBiologica_CladisticsKleiber(builtin);
 if (lean_io_result_is_error(res)) return res;
 lean_dec_ref(res);
 return lean_io_result_mk_ok(lean_box(0));
