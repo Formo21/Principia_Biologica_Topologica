@@ -1,7 +1,7 @@
 {
   "schema_version": "https://json-schema.org/draft/2020-12/schema",
-  "certificate_id": "urn:osvc:pat:pbt:level-a3:a6e0f8f16c18a6d6",
-  "issuance_timestamp": "2026-11-09T17:44:53.056259+00:00",
+  "certificate_id": "urn:osvc:pat:pbt:level-a3:a779bea885079791",
+  "issuance_timestamp": "2026-11-09T19:46:14.234886+00:00",
   "standard": "OSVC Level A3 (Cryptographic Proof of Full Mathematical Coherence)",
   "project": {
     "name": "Principia Biologica Topologica",
@@ -13,9 +13,9 @@
     "description": "Foundational Master Treatise on Exact Discrete Biophysics, Frobenius Phase Sinks 2pq-p-q, Codon-Zeta Triality, and Topological Invariants."
   },
   "merkle_tree": {
-    "root_hash": "a6e0f8f16c18a6d6f8c74fbb4da24a98a76afec34f0b7bd100dfcfdf124c76eb",
+    "root_hash": "a779bea885079791b586764000321a1b380a7a83f357e14809562a564688a152",
     "depth": 5,
-    "total_leaves": 28,
+    "total_leaves": 29,
     "padded_leaves": 32
   },
   "verifications_summary": {
@@ -25,13 +25,13 @@
     "arithmetic_foundation": "Pure Discrete Rational Q, Integer Z, Finite Modular Fields F_p (Zero Float)",
     "pedagogical_fidelity": "Oliver Byrne 4-Color Diagrammatic Method (Pedagogia Radicalis)"
   },
-  "artifacts_count": 28,
+  "artifacts_count": 29,
   "artifacts": [
     {
       "category": "master_monograph_pdf",
       "relative_path": "Principia_Biologica_Topologica_Master_Draft.pdf",
       "size_bytes": 6450,
-      "sha256": "cd136892408a6232529786f4d4d9e55c5cb65e4ff2f43997d893a9661b1e914a"
+      "sha256": "69fe919089b4892dbab210b1c9b70ca14e8eab02721ac5cac0324171f642bacf"
     },
     {
       "category": "treatises_and_curriculum",
@@ -65,6 +65,12 @@
     },
     {
       "category": "treatises_and_curriculum",
+      "relative_path": "docs/05_EXERCITIA_ET_PROBLEMATICA.md",
+      "size_bytes": 11231,
+      "sha256": "f39908f29bc6bb4d2acceb4d08da2c780a82d1e80835948cbffdbfc1932ca276"
+    },
+    {
+      "category": "treatises_and_curriculum",
       "relative_path": "docs/07_PEDAGOGIA_RADICALIS_BIOLOGICA.md",
       "size_bytes": 6497,
       "sha256": "70b7dc843d581019b195af1f0ebbe22553f995c615084ef46477585abce40019"
@@ -72,14 +78,14 @@
     {
       "category": "treatises_and_curriculum",
       "relative_path": "docs/PRINCIPIA_BIOLOGICA_TOPOLOGICA_OMNIBUS.md",
-      "size_bytes": 62401,
-      "sha256": "1f6c0bd107933032bfe3077ef02f572c4946d460a763c6ac1d0289d47dcf733e"
+      "size_bytes": 73817,
+      "sha256": "a551aad78db511e01703633935fdefb4816f637f3d688df3b8423988da93cd1f"
     },
     {
       "category": "omnibus_treatise",
       "relative_path": "docs/PRINCIPIA_BIOLOGICA_TOPOLOGICA_OMNIBUS.md",
-      "size_bytes": 62401,
-      "sha256": "1f6c0bd107933032bfe3077ef02f572c4946d460a763c6ac1d0289d47dcf733e"
+      "size_bytes": 73817,
+      "sha256": "a551aad78db511e01703633935fdefb4816f637f3d688df3b8423988da93cd1f"
     },
     {
       "category": "lean4_entrypoint",
@@ -144,8 +150,8 @@
     {
       "category": "python_engines",
       "relative_path": "src/build_monograph_omnibus_md.py",
-      "size_bytes": 2155,
-      "sha256": "88f5f0793e42d90940d254c8f2466c894d1bc872b2f53717c127d684b188070e"
+      "size_bytes": 2222,
+      "sha256": "cada5baaa3e9909ae8ca36853822661e3cd23501bd655a229350f7df4cbf274d"
     },
     {
       "category": "python_engines",
