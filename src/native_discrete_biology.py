@@ -220,3 +220,90 @@ class HeartBrainEnantiomorphicDuality:
             "is_chiral_dual": is_chiral_dual,
             "symmetry": "Parity o Time-Reversal (P o T)"
         }
+
+
+class DiscretePopulationEngine:
+    """
+    Volume II: Discrete Wright-Fisher Population Dynamics and Fisher's Fundamental Theorem in Q.
+    Demonstrates exact rational monotonic increase in mean fitness:
+      Delta W_bar = Var(W) / W_bar >= 0.
+    """
+    @staticmethod
+    def fisher_mean_fitness_delta(p_freqs: List[Fraction], w_fitness: List[Fraction]) -> Dict[str, Any]:
+        assert len(p_freqs) == len(w_fitness), "Dimension mismatch between frequencies and fitness"
+        assert sum(p_freqs) == Fraction(1, 1), "Frequencies must sum to 1"
+
+        # Mean fitness: W_bar = sum(p_i * W_i)
+        w_bar = sum(p * w for p, w in zip(p_freqs, w_fitness))
+        assert w_bar > 0, "Mean fitness must be positive"
+
+        # Genetic variance: Var(W) = sum(p_i * (W_i - W_bar)^2)
+        var_w = sum(p * ((w - w_bar) ** 2) for p, w in zip(p_freqs, w_fitness))
+
+        # Fisher's Theorem: Delta W_bar = Var(W) / W_bar
+        delta_w = var_w / w_bar
+
+        return {
+            "w_bar": w_bar,
+            "var_w": var_w,
+            "delta_w": delta_w,
+            "is_non_decreasing": (delta_w >= 0)
+        }
+
+    @staticmethod
+    def wright_fisher_selection_step(p: Fraction, w11: Fraction, w12: Fraction, w22: Fraction) -> Fraction:
+        """Computes rational post-selection frequency p* in Q."""
+        p = Fraction(p)
+        q = Fraction(1, 1) - p
+        w11, w12, w22 = Fraction(w11), Fraction(w12), Fraction(w22)
+
+        w_bar = w11 * (p ** 2) + Fraction(2, 1) * w12 * p * q + w22 * (q ** 2)
+        if w_bar == 0:
+            return p
+        p_star = (w11 * (p ** 2) + w12 * p * q) / w_bar
+        return p_star
+
+
+class DiscreteTuringMorphogenesisEngine:
+    """
+    Volume II: Discrete Turing Reaction-Diffusion and Graph Laplacian Engine.
+    Executes reaction-diffusion updates on finite cell graphs with exact integer conservation.
+    """
+    @staticmethod
+    def ring_laplacian_4cell(u: List[int]) -> List[int]:
+        """(L u)_i = u_{i-1} + u_{i+1} - 2*u_i on 4-cell circular graph."""
+        assert len(u) == 4
+        return [
+            u[3] + u[1] - 2 * u[0],
+            u[0] + u[2] - 2 * u[1],
+            u[1] + u[3] - 2 * u[2],
+            u[2] + u[0] - 2 * u[3]
+        ]
+
+    @staticmethod
+    def turing_step(u: List[int], v: List[int], d_u: int = 1, d_v: int = 4) -> Dict[str, Any]:
+        """
+        Executes 1 discrete step:
+          u' = u + d_u * Lap(u)
+          v' = v + d_v * Lap(v)
+        """
+        lap_u = DiscreteTuringMorphogenesisEngine.ring_laplacian_4cell(u)
+        lap_v = DiscreteTuringMorphogenesisEngine.ring_laplacian_4cell(v)
+
+        # Sum of Laplacians is identically zero (mass conservation of diffusion)
+        assert sum(lap_u) == 0
+        assert sum(lap_v) == 0
+
+        u_next = [u[i] + d_u * lap_u[i] for i in range(4)]
+        v_next = [v[i] + d_v * lap_v[i] for i in range(4)]
+
+        pattern_formed = (u_next[0] != u_next[1]) or (u_next[1] != u_next[2])
+
+        return {
+            "u_next": u_next,
+            "v_next": v_next,
+            "lap_u": lap_u,
+            "lap_v": lap_v,
+            "mass_conserved": (sum(lap_u) == 0 and sum(lap_v) == 0),
+            "pattern_formed": pattern_formed
+        }

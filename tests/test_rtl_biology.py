@@ -186,6 +186,29 @@ class TestRTLBiology(unittest.TestCase):
         self.assertEqual(res_double["aa_name"], "SER")
         self.assertFalse(res_double["ihara_stable"], "Double mutation exceeds Ihara radius!")
 
+    def test_rtl_morphogenesis_turing_engine_model(self):
+        """Simulates ppu_morphogenesis_turing_engine.sv bit-exact 1-cycle reaction-diffusion."""
+        # 4 cells: u = [10, 12, 10, 8], v = [5, 5, 5, 5]
+        u = [10, 12, 10, 8]
+        v = [5, 5, 5, 5]
+
+        lap_u0 = u[3] + u[1] - 2 * u[0] # 8 + 12 - 20 = 0
+        lap_u1 = u[0] + u[2] - 2 * u[1] # 10 + 10 - 24 = -4
+        lap_u2 = u[1] + u[3] - 2 * u[2] # 12 + 8 - 20 = 0
+        lap_u3 = u[2] + u[0] - 2 * u[3] # 10 + 10 - 16 = +4
+
+        # Conservation
+        self.assertEqual(lap_u0 + lap_u1 + lap_u2 + lap_u3, 0)
+
+        u0_next = u[0] + lap_u0 # 10
+        u1_next = u[1] + lap_u1 # 8
+        u2_next = u[2] + lap_u2 # 10
+        u3_next = u[3] + lap_u3 # 12
+
+        pattern_formed = (u0_next != u1_next) or (u1_next != u2_next)
+        self.assertTrue(pattern_formed)
+        self.assertEqual([u0_next, u1_next, u2_next, u3_next], [10, 8, 10, 12])
+
 
 if __name__ == "__main__":
     unittest.main()

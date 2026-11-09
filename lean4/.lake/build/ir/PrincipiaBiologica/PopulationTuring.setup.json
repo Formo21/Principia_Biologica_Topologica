@@ -1,0 +1,9 @@
+{"plugins": [],
+ "package": "principia_biologica",
+ "options": {},
+ "name": "PrincipiaBiologica.PopulationTuring",
+ "isModule": false,
+ "importArts":
+ {"PrincipiaBiologica.Axioms":
+  [["C:\\Users\\HP\\Desktop\\Principia_Biologica_Topologica\\lean4\\.lake\\build\\lib\\lean\\PrincipiaBiologica\\Axioms.olean"]]},
+ "dynlibs": []}

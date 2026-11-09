@@ -22,7 +22,9 @@ from native_discrete_biology import (
     FrobeniusFoldingEngine,
     CalugareanuDNAKnotEngine,
     ConnectomeBranchingEngine,
-    HeartBrainEnantiomorphicDuality
+    HeartBrainEnantiomorphicDuality,
+    DiscretePopulationEngine,
+    DiscreteTuringMorphogenesisEngine
 )
 
 
@@ -97,6 +99,45 @@ class TestNativeBiology(unittest.TestCase):
         )
         self.assertTrue(dual["is_chiral_dual"])
         self.assertEqual(dual["phase_sum"], Fraction(1, 1))
+
+    def test_fisher_fundamental_theorem_and_turing_morphogenesis(self):
+        """Verify Volume II Fisher's fundamental theorem in Q and discrete Turing morphogenesis."""
+        # Genotype fitnesses W = [1, 2, 3] with freqs p = [1/4, 1/2, 1/4]
+        # W_bar = 1/4(1) + 1/2(2) + 1/4(3) = 1/4 + 1 + 3/4 = 2 in Q.
+        # Var(W) = 1/4(1-2)^2 + 1/2(2-2)^2 + 1/4(3-2)^2 = 1/4(1) + 0 + 1/4(1) = 1/2 in Q.
+        # Delta W = (1/2) / 2 = 1/4 > 0.
+        fisher = DiscretePopulationEngine.fisher_mean_fitness_delta(
+            p_freqs=[Fraction(1, 4), Fraction(1, 2), Fraction(1, 4)],
+            w_fitness=[Fraction(1, 1), Fraction(2, 1), Fraction(3, 1)]
+        )
+        self.assertEqual(fisher["w_bar"], Fraction(2, 1))
+        self.assertEqual(fisher["var_w"], Fraction(1, 2))
+        self.assertEqual(fisher["delta_w"], Fraction(1, 4))
+        self.assertTrue(fisher["is_non_decreasing"])
+
+        # Wright-Fisher selection step: p = 1/2, w11 = 2, w12 = 1, w22 = 0
+        # p* = (2 * 1/4 + 1 * 1/4) / (2 * 1/4 + 2 * 1 * 1/4 + 0) = (3/4) / (4/4) = 3/4.
+        p_next = DiscretePopulationEngine.wright_fisher_selection_step(
+            Fraction(1, 2),
+            Fraction(2, 1),
+            Fraction(1, 1),
+            Fraction(0, 1)
+        )
+        self.assertEqual(p_next, Fraction(3, 4))
+
+        # Discrete Turing Morphogenesis on 4-cell ring:
+        # Initial perturbation: u = [10, 12, 10, 8], v = [5, 5, 5, 5]
+        turing = DiscreteTuringMorphogenesisEngine.turing_step(
+            u=[10, 12, 10, 8],
+            v=[5, 5, 5, 5],
+            d_u=1,
+            d_v=4
+        )
+        self.assertTrue(turing["mass_conserved"])
+        self.assertTrue(turing["pattern_formed"])
+        # Sum of laplacian components is strictly 0
+        self.assertEqual(sum(turing["lap_u"]), 0)
+        self.assertEqual(sum(turing["lap_v"]), 0)
 
 
 if __name__ == "__main__":
