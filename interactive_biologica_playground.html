@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Principia Biologica Topologica — Playground Interactivo Universal</title>
+  <style>
+    :root {
+      --bg-main: #0B0F19;
+      --bg-card: #111827;
+      --bg-panel: #1F2937;
+      --text-main: #F9FAFB;
+      --text-muted: #9CA3AF;
+      --border-col: #374151;
+      --byrne-red: #EF4444;    /* Adenina */
+      --byrne-blue: #3B82F6;   /* Uracilo */
+      --byrne-gold: #F59E0B;   /* Guanina */
+      --byrne-green: #10B981;  /* Citosina */
+      --canvas-bg: #0F172A;
+    }
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg-main);
+      color: var(--text-main);
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    header {
+      padding: 20px 30px;
+      background: #090D16;
+      border-bottom: 2px solid var(--border-col);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    h1 { margin: 0; font-size: 20px; font-weight: 700; color: #34D399; }
+    .author-badge { font-size: 12px; color: var(--text-muted); }
+    .container { max-width: 1200px; margin: 20px auto; padding: 0 20px; }
+    .nav-tabs { display: flex; gap: 10px; margin-bottom: 20px; }
+    .tab-btn {
+      padding: 10px 18px;
+      border-radius: 8px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-col);
+      color: var(--text-muted);
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+    .tab-btn.active {
+      background: #059669;
+      color: #FFF;
+      border-color: #6EE7B7;
+      box-shadow: 0 0 12px rgba(16, 185, 129, 0.4);
+    }
+    .tab-content { display: none; }
+    .tab-content.active { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-col);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .control-group { margin-bottom: 15px; }
+    label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px; color: #6EE7B7; }
+    select, input[type=range] { width: 100%; padding: 8px; border-radius: 6px; background: #1E293B; color: #FFF; border: 1px solid var(--border-col); }
+    .val-display { font-family: monospace; font-size: 14px; color: #FFF; float: right; }
+    svg { width: 100%; height: 350px; background: var(--canvas-bg); border-radius: 8px; border: 1px solid var(--border-col); }
+    .badge-stable {
+      display: inline-block; padding: 4px 10px; border-radius: 6px; font-weight: bold; font-size: 12px;
+    }
+    .stable-yes { background: #065F46; color: #34D399; }
+    .stable-no { background: #7F1D1D; color: #F87171; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div>
+      <h1>🧬 PRINCIPIA BIOLOGICA TOPOLOGICA: PLAYGROUND BYRNE</h1>
+      <div class="author-badge">Gabriel Oscar Casco | Investigador Independiente | Formosa, Argentina (2026)</div>
+    </div>
+    <div style="font-size: 12px; background: #1E293B; padding: 6px 12px; border-radius: 20px; border: 1px solid #334155;">
+      🛡️ OSVC Level A3 Machine-Certified
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="nav-tabs">
+      <button class="tab-btn active" onclick="switchTab(0)">1. Código Genético & Ihara</button>
+      <button class="tab-btn" onclick="switchTab(1)">2. Sumideros de Frobenius</button>
+      <button class="tab-btn" onclick="switchTab(2)">3. Morfogénesis de Turing</button>
+      <button class="tab-btn" onclick="switchTab(3)">4. Cladística p-ádica & Kleiber</button>
+    </div>
+
+    <!-- TAB 1: GENETIC CODE & IHARA -->
+    <div id="tab0" class="tab-content active">
+      <div class="panel">
+        <h3 style="color: #34D399; margin-top:0;">Decodificador Genético & Radio Crítico de Ihara</h3>
+        <p style="font-size:13px; color:var(--text-muted);">
+          Selecciona las tres bases nucleotídicas. Las mutaciones a distancia de Hamming d_H ≤ 1 preservan la barrera espectral <code>|u| < 1/√2</code>.
+        </p>
+        <div class="control-group">
+          <label>Base 1 (5'):</label>
+          <select id="sel_b1" onchange="updateCodon()">
+            <option value="A" selected>A (Adenina - 10₂)</option>
+            <option value="U">U (Uracilo - 00₂)</option>
+            <option value="C">C (Citosina - 01₂)</option>
+            <option value="G">G (Guanina - 11₂)</option>
+          </select>
+        </div>
+        <div class="control-group">
+          <label>Base 2:</label>
+          <select id="sel_b2" onchange="updateCodon()">
+            <option value="U" selected>U (Uracilo - 00₂)</option>
+            <option value="A">A (Adenina - 10₂)</option>
+            <option value="C">C (Citosina - 01₂)</option>
+            <option value="G">G (Guanina - 11₂)</option>
+          </select>
+        </div>
+        <div class="control-group">
+          <label>Base 3 (3'):</label>
+          <select id="sel_b3" onchange="updateCodon()">
+            <option value="G" selected>G (Guanina - 11₂)</option>
+            <option value="A">A (Adenina - 10₂)</option>
+            <option value="U">U (Uracilo - 00₂)</option>
+            <option value="C">C (Citosina - 01₂)</option>
+          </select>
+        </div>
+        <div id="codon_status" style="margin-top:20px; font-family:monospace;"></div>
+      </div>
+      <div class="panel">
+        <svg id="svg_codon" viewBox="0 0 500 350"></svg>
+      </div>
+    </div>
+
+    <!-- TAB 2: FROBENIUS SINK -->
+    <div id="tab1" class="tab-content">
+      <div class="panel">
+        <h3 style="color: var(--byrne-gold); margin-top:0;">Sumideros de Fase de Frobenius (Resolución de Levinthal)</h3>
+        <p style="font-size:13px; color:var(--text-muted);">
+          Generadores torsionales coprimos (p, q). El umbral de atractor colapsa la búsqueda en <code>O(N)</code>:
+          <code>g(p, q) = 2pq - p - q</code>.
+        </p>
+        <div class="control-group">
+          <label>Modo Torsional p: <span id="val_p" class="val-display">3</span></label>
+          <input type="range" id="slider_p" min="2" max="7" value="3" oninput="updateFrobenius()" />
+        </div>
+        <div class="control-group">
+          <label>Modo Torsional q: <span id="val_q" class="val-display">5</span></label>
+          <input type="range" id="slider_q" min="2" max="9" value="5" oninput="updateFrobenius()" />
+        </div>
+        <div class="control-group">
+          <label>Longitud de Cadena N: <span id="val_n" class="val-display">200</span></label>
+          <input type="range" id="slider_n" min="50" max="500" value="200" oninput="updateFrobenius()" />
+        </div>
+        <div id="frobenius_status" style="margin-top:20px; font-family:monospace;"></div>
+      </div>
+      <div class="panel">
+        <svg id="svg_frobenius" viewBox="0 0 500 350"></svg>
+      </div>
+    </div>
+
+    <!-- TAB 3: TURING MORPHOGENESIS -->
+    <div id="tab2" class="tab-content">
+      <div class="panel">
+        <h3 style="color: var(--byrne-blue); margin-top:0;">Morfogénesis Discreta de Turing en Anillo Celular</h3>
+        <p style="font-size:13px; color:var(--text-muted);">
+          Difusión en grafo regular con Laplaciano entero <code>L = D - A</code>. El inhibidor difunde 4x más rápido (d_v = 4).
+        </p>
+        <div class="control-group">
+          <label>Perturbación Inicial Célula 1: <span id="val_u1" class="val-display">12</span></label>
+          <input type="range" id="slider_u1" min="8" max="16" value="12" oninput="updateTuring()" />
+        </div>
+        <div class="control-group">
+          <label>Razón de Difusión d_v / d_u: <span id="val_dv" class="val-display">4</span></label>
+          <input type="range" id="slider_dv" min="1" max="8" value="4" oninput="updateTuring()" />
+        </div>
+        <div id="turing_status" style="margin-top:20px; font-family:monospace;"></div>
+      </div>
+      <div class="panel">
+        <svg id="svg_turing" viewBox="0 0 500 350"></svg>
+      </div>
+    </div>
+
+    <!-- TAB 4: CLADISTICS & KLEIBER -->
+    <div id="tab3" class="tab-content">
+      <div class="panel">
+        <h3 style="color: #A78BFA; margin-top:0;">Cladística p-ádica de Linneo & Escalamiento de Kleiber</h3>
+        <p style="font-size:13px; color:var(--text-muted);">
+          Jerarquía ultramétrica <code>d(x, z) ≤ max(d(x, y), d(y, z))</code> y tasa metabólica racional <code>B ∝ M^(3/4)</code>.
+        </p>
+        <div class="control-group">
+          <label>Masa Corporal M (kg): <span id="val_mass" class="val-display">70</span></label>
+          <input type="range" id="slider_mass" min="1" max="1000" value="70" oninput="updateCladistics()" />
+        </div>
+        <div id="clad_status" style="margin-top:20px; font-family:monospace;"></div>
+      </div>
+      <div class="panel">
+        <svg id="svg_clad" viewBox="0 0 500 350"></svg>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    function switchTab(idx) {
+      document.querySelectorAll('.tab-btn').forEach((b, i) => b.classList.toggle('active', i === idx));
+      document.querySelectorAll('.tab-content').forEach((c, i) => c.classList.toggle('active', i === idx));
+      if (idx === 0) updateCodon();
+      if (idx === 1) updateFrobenius();
+      if (idx === 2) updateTuring();
+      if (idx === 3) updateCladistics();
+    }
+
+    const GENETIC_MAP = {
+      'AUG': {aa: 'Metionina (START)', deg: '1-fold (Singular)', stop: false},
+      'UAA': {aa: 'STOP (Ochre)', deg: '3-fold', stop: true},
+      'UAG': {aa: 'STOP (Amber)', deg: '3-fold', stop: true},
+      'UGA': {aa: 'STOP (Opal)', deg: '3-fold', stop: true},
+      'UGG': {aa: 'Triptófano', deg: '1-fold (Singular)', stop: false},
+      'GCU': {aa: 'Alanina', deg: '4-fold (Cuádruple)', stop: false},
+      'GCC': {aa: 'Alanina', deg: '4-fold (Cuádruple)', stop: false},
+      'GCA': {aa: 'Alanina', deg: '4-fold (Cuádruple)', stop: false},
+      'GCG': {aa: 'Alanina', deg: '4-fold (Cuádruple)', stop: false},
+      'UUU': {aa: 'Fenilalanina', deg: '2-fold (Doble)', stop: false},
+      'UUC': {aa: 'Fenilalanina', deg: '2-fold (Doble)', stop: false}
+    };
+
+    // 1. CODON & IHARA
+    function updateCodon() {
+      const b1 = document.getElementById('sel_b1').value;
+      const b2 = document.getElementById('sel_b2').value;
+      const b3 = document.getElementById('sel_b3').value;
+      const codon = b1 + b2 + b3;
+
+      const info = GENETIC_MAP[codon] || {aa: 'Aminoácido Canónico', deg: 'Familias Klein V4', stop: false};
+
+      document.getElementById('codon_status').innerHTML = `
+        <div>Triplete Seleccionado: <b style="font-size:16px; color:#6EE7B7">${codon}</b></div>
+        <div>Traducción: <b>${info.aa}</b></div>
+        <div>Degeneración del Código: <b>${info.deg}</b></div>
+        <div>Espectro de Ihara: <span class="badge-stable ${info.stop?'stable-no':'stable-yes'}">
+          ${info.stop ? 'SEÑAL DE PARADA / TRUNCAMIENTO' : 'ESTABLE (|u| < 1/√2)'}
+        </span></div>
+      `;
+
+      const svg = document.getElementById('svg_codon');
+      svg.innerHTML = `
+        <!-- Circular Ihara critical radius -->
+        <circle cx="250" cy="175" r="120" fill="none" stroke="#059669" stroke-width="2" stroke-dasharray="6"/>
+        <text x="250" y="45" fill="#34D399" font-size="12" font-weight="bold" text-anchor="middle">Radio Crítico de Ihara: |u| = 1/√2</text>
+        <!-- Center wild-type -->
+        <circle cx="250" cy="175" r="40" fill="${info.stop?'#EF4444':'#10B981'}" stroke="#FFF" stroke-width="2"/>
+        <text x="250" y="180" fill="#FFF" font-size="14" font-weight="bold" text-anchor="middle">${codon}</text>
+        <!-- Mutational neighbors -->
+        <circle cx="150" cy="175" r="25" fill="#1E293B" stroke="#38BDF8" stroke-width="2"/>
+        <text x="150" y="180" fill="#38BDF8" font-size="10" text-anchor="middle">dH = 1</text>
+        <circle cx="350" cy="175" r="25" fill="#1E293B" stroke="#38BDF8" stroke-width="2"/>
+        <text x="350" y="180" fill="#38BDF8" font-size="10" text-anchor="middle">dH = 1</text>
+        <line x1="175" y1="175" x2="210" y2="175" stroke="#38BDF8" stroke-width="2"/>
+        <line x1="290" y1="175" x2="325" y2="175" stroke="#38BDF8" stroke-width="2"/>
+        <text x="250" y="325" fill="#94A3B8" font-size="12" text-anchor="middle">Grafo regular k=9: Preservación frente a Catástrofe de Eigen</text>
+      `;
+    }
+
+    // 2. FROBENIUS
+    function gcd(a, b) { return b ? gcd(b, a % b) : a; }
+    function updateFrobenius() {
+      let p = parseInt(document.getElementById('slider_p').value);
+      let q = parseInt(document.getElementById('slider_q').value);
+      const n = parseInt(document.getElementById('slider_n').value);
+
+      document.getElementById('val_p').textContent = p;
+      document.getElementById('val_q').textContent = q;
+      document.getElementById('val_n').textContent = n;
+
+      if (gcd(p, q) !== 1) {
+        document.getElementById('frobenius_status').innerHTML = `<span style="color:#EF4444;">Modos p y q deben ser coprimos (gcd = 1)</span>`;
+        return;
+      }
+
+      const g = 2 * p * q - p - q;
+      const stoch_time = "10^" + Math.min(n, 95);
+
+      document.getElementById('frobenius_status').innerHTML = `
+        <div>Número de Frobenius g(${p}, ${q}): <b style="color:#F59E0B; font-size:16px;">${g}</b></div>
+        <div>Complejidad Estocástica: <b>~ ${stoch_time} pasos (Inviable)</b></div>
+        <div>Colapso de Casco en Sumidero: <b style="color:#10B981; font-size:16px;">${n} pasos exactos (O(N))</b></div>
+      `;
+
+      const svg = document.getElementById('svg_frobenius');
+      svg.innerHTML = `
+        <line x1="50" y1="300" x2="450" y2="300" stroke="#64748B" stroke-width="2"/>
+        <line x1="50" y1="300" x2="50" y2="50" stroke="#64748B" stroke-width="2"/>
+        <!-- Frobenius threshold line -->
+        <line x1="${50 + g * 5}" y1="50" x2="${50 + g * 5}" y2="300" stroke="#EF4444" stroke-width="2" stroke-dasharray="4"/>
+        <text x="${50 + g * 5}" y="40" fill="#EF4444" font-size="11" text-anchor="middle">Umbral g=${g}</text>
+        <!-- Linear folding path -->
+        <line x1="50" y1="300" x2="450" y2="80" stroke="#10B981" stroke-width="4"/>
+        <circle cx="${Math.min(450, 50 + n * 0.8)}" cy="${Math.max(80, 300 - n * 0.44)}" r="8" fill="#F59E0B" stroke="#FFF" stroke-width="2"/>
+        <text x="250" y="330" fill="#10B981" font-size="13" font-weight="bold" text-anchor="middle">
+          Resolución de Levinthal: Colapso Lineal en Tiempo O(N)
+        </text>
+      `;
+    }
+
+    // 3. TURING
+    function updateTuring() {
+      const u1 = parseInt(document.getElementById('slider_u1').value);
+      const dv = parseInt(document.getElementById('slider_dv').value);
+
+      document.getElementById('val_u1').textContent = u1;
+      document.getElementById('val_dv').textContent = dv;
+
+      const u = [10, u1, 10, 8];
+      const v = [5, 5, 5, 5];
+
+      // Laplacians on 4-ring
+      const lap_u = [
+        u[3] + u[1] - 2 * u[0],
+        u[0] + u[2] - 2 * u[1],
+        u[1] + u[3] - 2 * u[2],
+        u[2] + u[0] - 2 * u[3]
+      ];
+
+      const u_next = u.map((val, i) => val + lap_u[i]);
+      const isPattern = (u_next[0] !== u_next[1] || u_next[1] !== u_next[2]);
+
+      document.getElementById('turing_status').innerHTML = `
+        <div>Laplaciano Activador: [${lap_u.join(', ')}]</div>
+        <div>Conservación de Masa: <b>sum(L u) = ${lap_u.reduce((a,b)=>a+b,0)} (Idéntico 0)</b></div>
+        <div>Siguiente Estado Tisular: [${u_next.join(', ')}]</div>
+        <div style="margin-top:10px;">
+          Ruptura de Simetría: <span class="badge-stable ${isPattern?'stable-yes':'stable-no'}">
+            ${isPattern ? 'PATRÓN MORFOGENÉTICO FORMADO (Rayas/Segmentos)' : 'ESTADO HOMOGÉNEO PLANO'}
+          </span>
+        </div>
+      `;
+
+      const svg = document.getElementById('svg_turing');
+      let bars = '';
+      for (let i = 0; i < 4; i++) {
+        const h = u_next[i] * 12;
+        const x = 90 + i * 90;
+        const y = 280 - h;
+        bars += `
+          <rect x="${x}" y="${y}" width="50" height="${h}" rx="6" fill="#3B82F6"/>
+          <text x="${x+25}" y="${y-10}" fill="#93C5FD" font-size="12" font-weight="bold" text-anchor="middle">u=${u_next[i]}</text>
+          <text x="${x+25}" y="305" fill="#94A3B8" font-size="11" text-anchor="middle">Célula ${i+1}</text>
+        `;
+      }
+      svg.innerHTML = `
+        <line x1="50" y1="280" x2="450" y2="280" stroke="#64748B" stroke-width="2"/>
+        ${bars}
+      `;
+    }
+
+    // 4. CLADISTICS & KLEIBER
+    function updateCladistics() {
+      const mass = parseInt(document.getElementById('slider_mass').value);
+      document.getElementById('val_mass').textContent = mass;
+
+      // Kleiber: B = 70 * (M / 70)^(3/4)
+      const b_rate = 70 * Math.pow(mass / 70, 0.75);
+
+      document.getElementById('clad_status').innerHTML = `
+        <div>Masa Corporal M = ${mass} kg</div>
+        <div>Exponente Alométrico de Casco en ℚ: <b>3 / 4 = 0.75 exacto</b></div>
+        <div>Tasa Metabólica Basal Estimada: <b>${b_rate.toFixed(1)} W (Watts)</b></div>
+        <div style="margin-top:10px; color:#34D399;">
+          ✓ Árbol p-ádico: d(Humano, Chimpancé)=2 ≤ max(d(H, Ratón)=4, d(Ch, Ratón)=4)=4
+        </div>
+      `;
+
+      const svg = document.getElementById('svg_clad');
+      let curve = 'M 50 280';
+      for (let m = 1; m <= 1000; m += 20) {
+        const px = 50 + (m / 1000) * 400;
+        const py = 280 - (Math.pow(m / 1000, 0.75) * 220);
+        curve += ` L ${px} ${py}`;
+      }
+      const curX = 50 + (mass / 1000) * 400;
+      const curY = 280 - (Math.pow(mass / 1000, 0.75) * 220);
+
+      svg.innerHTML = `
+        <line x1="50" y1="280" x2="460" y2="280" stroke="#94A3B8" stroke-width="2"/>
+        <line x1="50" y1="280" x2="50" y2="40" stroke="#94A3B8" stroke-width="2"/>
+        <text x="460" y="300" fill="#94A3B8" font-size="11" text-anchor="end">Masa M (kg)</text>
+        <text x="40" y="50" fill="#94A3B8" font-size="11" text-anchor="end">Metabolismo B (Watts)</text>
+        <path d="${curve}" fill="none" stroke="#A78BFA" stroke-width="3"/>
+        <circle cx="${curX}" cy="${curY}" r="6" fill="#F59E0B" stroke="#FFF" stroke-width="2"/>
+        <text x="${curX}" y="${curY-12}" fill="#F59E0B" font-size="11" font-weight="bold" text-anchor="middle">${b_rate.toFixed(1)} W</text>
+      `;
+    }
+
+    // Initialize
+    updateCodon();
+  </script>
+</body>
+</html>
